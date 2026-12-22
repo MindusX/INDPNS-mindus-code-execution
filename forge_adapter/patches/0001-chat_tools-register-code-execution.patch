@@ -1,0 +1,47 @@
+--- a/chat_tools.py
++++ b/chat_tools.py
+@@ -288,7 +288,7 @@
+                 }
+             }
+         },
+-    ] + _repo_tools() + _platform_tools() + _web_tools() + _app_tools() + _filestudio_tools()
++    ] + _repo_tools() + _platform_tools() + _web_tools() + _app_tools() + _filestudio_tools() + _code_execution_tools()
+ 
+ 
+ 
+@@ -310,6 +310,24 @@
+         return set()
+ 
+ 
++def _code_execution_tools() -> list:
++    """Outils « exécution de code » (analyser, exécuter, tester, valider) : service Mindus Code Execution, indépendant de FileStudio."""
++    try:
++        import code_execution_tools
++        return code_execution_tools.tools_definition()
++    except Exception as e:
++        logger.warning(f"Outils d'exécution de code indisponibles: {e}")
++        return []
++
++
++def _code_execution_tool_names() -> set:
++    try:
++        import code_execution_tools
++        return set(code_execution_tools.TOOL_NAMES)
++    except Exception:
++        return set()
++
++
+ def _repo_tools() -> list:
+     """Outils « dépôts » (trouver / détailler / mettre à jour) : repo_assistant.py."""
+     try:
+@@ -511,6 +529,10 @@
+             import filestudio_tools
+             return filestudio_tools.execute(tool_name, tool_args, user_id, user_message)
+ 
++        elif tool_name in _code_execution_tool_names():
++            import code_execution_tools
++            return code_execution_tools.execute(tool_name, tool_args, user_id, user_message)
++
+         else:
+             logger.warning(f"[Tool] Tool inconnu: {tool_name}")
+             return {

@@ -1,0 +1,7 @@
+# Proxy TLS devant le service runner (Caddy obtient et renouvelle le certificat automatiquement).
+runner.exemple.com {
+    reverse_proxy 127.0.0.1:8080
+    request_body {
+        max_size 40MB
+    }
+}

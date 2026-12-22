@@ -1,0 +1,24 @@
+--- a/admin_api_routes.py
++++ b/admin_api_routes.py
+@@ -897,3 +897,21 @@
+     except Exception:
+         logger.exception("Erreur api_filestudio_health")
+         return jsonify({'success': False, 'error': 'Vérification impossible'}), 500
++
++
++# ============================================================
++# CODE EXECUTION : disponibilité du service ET du runner (admin)
++# ============================================================
++
++@admin_api_bp.route('/code-execution/health', methods=['GET'])
++@admin_required
++def api_code_execution_health():
++    """État du service d'exécution de code (joignable ? clé acceptée ? runner disponible ?). Ne renvoie jamais de clé."""
++    try:
++        import code_execution_tools
++        status = code_execution_tools.diagnostics() if request.args.get('deep') else code_execution_tools.health()
++        status.pop('url', None)
++        return jsonify({'success': True, **status})
++    except Exception:
++        logger.exception("Erreur api_code_execution_health")
++        return jsonify({'success': False, 'error': 'Vérification impossible'}), 500

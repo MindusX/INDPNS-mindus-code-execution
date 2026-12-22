@@ -1,0 +1,26 @@
+[Unit]
+Description=Mindus Code Execution — service runner
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+User=mce-runner
+Group=mce-runner
+SupplementaryGroups=docker
+EnvironmentFile=/etc/mindus-ce/runner.env
+Environment=PYTHONPATH=/opt/mindus-ce
+WorkingDirectory=/opt/mindus-ce
+ExecStart=/opt/mindus-ce/venv/bin/gunicorn runner_service.app:app --bind 127.0.0.1:8080 --workers 1 --threads 8 --timeout 400
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=
+CapabilityBoundingSet=
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

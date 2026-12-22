@@ -1,0 +1,10 @@
+tests
+forge_adapter
+docs
+deploy
+runner_service
+images
+*.md
+.env
+.git
+__pycache__
