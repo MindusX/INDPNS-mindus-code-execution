@@ -1,0 +1,21 @@
+name: Sync Mindus Code Execution to Hugging Face
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub repository
+        uses: actions/checkout@v6
+
+      - name: Sync to Hugging Face Space
+        uses: huggingface/hub-sync@v0.4.0
+        with:
+          github_repo_id: ${{ github.repository }}
+          huggingface_repo_id: ernestmindres/mindus-code-execution
+          hf_token: ${{ secrets.HF_TOKEN }}
+          space_sdk: docker
